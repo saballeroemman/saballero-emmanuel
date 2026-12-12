@@ -88,21 +88,22 @@ export const Contacts = () => {
     }
   };
 
-  return (
-    <section id="contact" className="py-32 relative overflow-hidden">
-      <div className="absolute top-0 left-0 w-full h-full">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-highlight/5 rounded-full blur-3xl" />
+    return (
+    <section id="contact" className="py-20 md:py-32 relative overflow-x-hidden">
+      {/* Background Glows */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        <div className="absolute top-1/4 left-1/4 w-72 h-72 md:w-96 md:h-96 bg-primary/5 rounded-full blur-3xl" />
+        <div className="absolute bottom-1/4 right-1/4 w-56 h-56 md:w-64 md:h-64 bg-highlight/5 rounded-full blur-3xl" />
       </div>
 
-      <div className="container mx-auto px-6 relative z-10">
+      <div className="container mx-auto px-4 sm:px-6 relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-12 md:mb-16">
           <span className="text-secondary-foreground text-sm font-medium tracking-wider uppercase animate-fade-in">
             Get In Touch
           </span>
-          <h2 className="text-4xl md:text-5xl font-bold mt-4 mb-6 animate-fade-in animation-delay-100 text-secondary-foreground">
-            Let's build{" "}
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mt-4 mb-6 animate-fade-in animation-delay-100 text-secondary-foreground">
+            Let&apos;s build{" "}
             <span className="font-serif italic font-normal text-white">
               something great.
             </span>
@@ -113,10 +114,11 @@ export const Contacts = () => {
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12 max-w-5xl mx-auto items-stretch">
-          {/* Left Column: Contact Form */}
-          <div className="glass p-8 rounded-3xl border border-primary/30 animate-fade-in animation-delay-300">
-            <form className="space-y-6" onSubmit={handleSubmit}>
+        {/* Main Grid: Added grid-cols-1 and w-full */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 max-w-5xl mx-auto items-stretch">
+          {/* Left Column: Contact Form (Added w-full min-w-0 and p-5 sm:p-8) */}
+          <div className="glass w-full min-w-0 p-5 sm:p-8 rounded-3xl border border-primary/30 animate-fade-in animation-delay-300">
+            <form className="space-y-5 sm:space-y-6" onSubmit={handleSubmit}>
               <div>
                 <label
                   htmlFor="name"
@@ -202,9 +204,9 @@ export const Contacts = () => {
                   }`}
                 >
                   {submitStatus.type === "success" ? (
-                    <CheckCircle className="w-5 h-5 flex-shrink-0" />
+                    <CheckCircle className="w-5 h-5 shrink-0" />
                   ) : (
-                    <AlertCircle className="w-5 h-5 flex-shrink-0" />
+                    <AlertCircle className="w-5 h-5 shrink-0" />
                   )}
                   <p className="text-sm">{submitStatus.message}</p>
                 </div>
@@ -212,33 +214,33 @@ export const Contacts = () => {
             </form>
           </div>
 
-          {/* Right Column: Contact Info & Availability */}
-          <div className="flex flex-col justify-between gap-6 animate-fade-in animation-delay-400">
-            <div className="glass rounded-3xl p-8">
+          {/* Right Column: Contact Info & Availability (Added w-full min-w-0) */}
+          <div className="flex flex-col justify-between gap-6 w-full min-w-0 animate-fade-in animation-delay-400">
+            <div className="glass w-full min-w-0 rounded-3xl p-5 sm:p-8">
               <h3 className="text-xl font-semibold mb-6">
                 Contact Information
               </h3>
-              <div className="space-y-4">
+              <div className="space-y-3 sm:space-y-4">
                 {contactInfo.map((item, i) => (
                   <a
                     key={i}
-                    href={item.href}
+                    href={item.href === "null" ? undefined : item.href}
                     target={item.label === "Location" ? "_blank" : undefined}
                     rel={
                       item.label === "Location"
                         ? "noopener noreferrer"
                         : undefined
                     }
-                    className="flex items-center gap-4 p-4 rounded-xl hover:bg-surface transition-colors group"
+                    className="flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl hover:bg-surface transition-colors group"
                   >
-                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                    <div className="w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
                       <item.icon className="w-5 h-5 text-primary" />
                     </div>
-                    <div>
-                      <div className="text-sm text-muted-foreground">
+                    <div className="min-w-0 flex-1">
+                      <div className="text-xs sm:text-sm text-muted-foreground">
                         {item.label}
                       </div>
-                      <div className="font-medium group-hover:text-primary transition-colors">
+                      <div className="font-medium text-sm sm:text-base break-all sm:break-normal">
                         {item.value}
                       </div>
                     </div>
@@ -248,15 +250,15 @@ export const Contacts = () => {
             </div>
 
             {/* Availability Card */}
-            <div className="glass rounded-3xl p-8 border border-primary/30">
-              <div className="flex items-center gap-3 mb-4">
-                <span className="w-3 h-3 bg-green-500 rounded-full animate-pulse" />
-                <span className="font-medium">Currently Available</span>
+            <div className="glass w-full min-w-0 rounded-3xl p-5 sm:p-8 border border-primary/30">
+              <div className="flex items-center gap-3 mb-3">
+                <span className="w-3 h-3 shrink-0 rounded-full bg-green-500 animate-pulse" />
+                <span className="font-semibold">Currently Available</span>
               </div>
-              <p className="text-muted-foreground text-sm">
-                I'm currently open to entry-level Front-End Developer roles,
-                internships, and freelance projects. Feel free to reach out via
-                the form or email directly!
+              <p className="text-muted-foreground text-sm leading-relaxed">
+                I&apos;m currently open to entry-level Front-End Developer
+                roles, internships, and freelance projects. Feel free to reach
+                out via the form or email directly!
               </p>
             </div>
           </div>
@@ -264,4 +266,4 @@ export const Contacts = () => {
       </div>
     </section>
   );
-};
+}
