@@ -35,6 +35,8 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: "Inter", sans-serif;
+    max-width: 100%;
+    overflow-x: hidden;
   }
 
   .font-serif {
