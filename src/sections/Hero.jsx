@@ -101,7 +101,7 @@ export const Hero = () => {
                     {/* Start Profile Image */}
                     <div className="relative max-w-md mx-auto">
                         <div className="relative glass rounded-3xl p-2 glow-border">
-                            <img src="./profilephoto.jpg" alt="Emmanuel Saballero" className="w-full aspect-[4/5] object-cover rounded-2xl" />
+                            <img src="./profile.jpg" alt="Emmanuel Saballero" className="w-full aspect-[4/5] object-cover rounded-2xl" />
                         </div>
                     </div>
                     {/* End Profile Image */}
